@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose: #EDBECA;
+  --color-blush: #FFD6DC;
+  --color-cream: #FFF1E4;
+  --color-cocoa: #6B4A3A;
+  --color-cocoa-deep: #55392B;
+  --color-cocoa-muted: #8A6A5A;
+  --color-eggless: #2E6F40;
+  --color-eggless-bg: #EDF6EF;
+  --color-berry-error: #9E3B3B;
+  --color-berry-bg: #FDF2F2;
+  --color-amber-warn: #9C6520;
+  --color-amber-bg: #FDF6E9;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --shadow-bakery: 0 12px 30px -10px rgba(107, 74, 58, 0.14);
+  --shadow-bakery-soft: 0 4px 16px -4px rgba(107, 74, 58, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF1E4;
+    color: #6B4A3A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes category-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-category-marquee {
+  animation: category-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-category-marquee {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marquee-primary {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+}
