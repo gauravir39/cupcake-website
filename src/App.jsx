@@ -11,6 +11,7 @@ import CatalogPage from './pages/CatalogPage'
 import CheckoutPage from './pages/CheckoutPage'
 import HomePage from './pages/HomePage'
 import OrderConfirmationPage from './pages/OrderConfirmationPage'
+import PaymentPage from './pages/PaymentPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 import ShopPage from './pages/ShopPage'
 
@@ -42,6 +43,7 @@ function AppShell() {
           <Route path="/products/:productId" element={<ProductDetailPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/payment" element={<PaymentPage />} />
           <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>

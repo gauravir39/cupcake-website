@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   Calendar,
-  CheckCircle2,
   Clock,
   ShoppingBag,
 } from 'lucide-react'
 import { EgglessBadge } from '../components/Badge'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../data/products'
+import {
+  createIdempotencyKey,
+  PENDING_PAYMENT_KEY,
+} from '../services/demoPaymentService'
 import {
   calculateCheckoutTotals,
   DELIVERY_SLOTS,
@@ -59,9 +62,9 @@ function loadDraft() {
 
 export default function CheckoutPage() {
   const { items, totalItems, subtotal } = useCart()
+  const navigate = useNavigate()
   const [form, setForm] = useState(loadDraft)
   const [errors, setErrors] = useState({})
-  const [readyForPayment, setReadyForPayment] = useState(false)
 
   const todayISO = getLocalTodayISO()
   const totals = calculateCheckoutTotals(subtotal)
@@ -112,9 +115,6 @@ export default function CheckoutPage() {
     if (errors[key]) {
       setErrors((prev) => ({ ...prev, [key]: '' }))
     }
-    if (readyForPayment) {
-      setReadyForPayment(false)
-    }
   }
 
   const handleSubmit = (e) => {
@@ -123,11 +123,36 @@ export default function CheckoutPage() {
     setErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) {
-      setReadyForPayment(false)
       return
     }
 
-    setReadyForPayment(true)
+    const pendingPayload = {
+      idempotencyKey: createIdempotencyKey(),
+      customer: {
+        fullName: form.fullName.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+      },
+      address: {
+        line1: form.addressLine1.trim(),
+        landmark: form.landmark.trim(),
+        city: form.city.trim(),
+        postalCode: form.postalCode.trim(),
+      },
+      deliveryDate: form.deliveryDate,
+      deliveryTime: form.deliveryTime,
+    }
+
+    try {
+      window.sessionStorage.setItem(
+        PENDING_PAYMENT_KEY,
+        JSON.stringify(pendingPayload)
+      )
+    } catch {
+      // Ignore storage errors
+    }
+
+    navigate('/payment')
   }
 
   const inputBase =
@@ -467,28 +492,6 @@ export default function CheckoutPage() {
                   )}
                 </div>
               </div>
-
-              {readyForPayment && (
-                <div
-                  role="status"
-                  className="mt-6 flex items-start gap-3 rounded-xl border border-eggless/35 bg-cream p-4 text-sm text-cocoa"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-eggless"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="font-semibold">
-                      Details validated — ready for payment
-                    </p>
-                    <p className="mt-0.5 text-xs text-cocoa-muted">
-                      Your cart and delivery details are saved. Demo payment
-                      processing is not connected at this stage, so no charge or
-                      order has been submitted.
-                    </p>
-                  </div>
-                </div>
-              )}
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <button
