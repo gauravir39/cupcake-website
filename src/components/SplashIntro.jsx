@@ -8,7 +8,7 @@ export default function SplashIntro({ onComplete }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-    const exitDelay = prefersReduced ? 700 : 3400
+    const exitDelay = prefersReduced ? 700 : 4100
     const removeDelay = exitDelay + 550
 
     const exitTimer = window.setTimeout(() => setExiting(true), exitDelay)

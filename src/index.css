@@ -84,75 +84,120 @@
 }
 
 @keyframes splash-cupcake-revolve-in {
+  /* Sweeps around a big smooth circular orbit (radius ~170px), then lands behind the cloud */
   0% {
     opacity: 0;
-    transform: translate3d(0, -135px, 0) scale(0.55) rotate(-360deg);
+    z-index: 30;
+    transform: translate3d(0, -170px, 0) scale(0.58) rotate(0deg);
   }
-  32% {
+  6% {
     opacity: 1;
-    transform: translate3d(0, 8px, 0) scale(1.04) rotate(8deg);
+    z-index: 30;
+    transform: translate3d(85px, -147px, 0) scale(0.64) rotate(30deg);
   }
-  42% {
-    transform: translate3d(0, -12px, 0) scale(0.98) rotate(-4deg);
+  12% {
+    z-index: 30;
+    transform: translate3d(147px, -85px, 0) scale(0.72) rotate(75deg);
   }
-  50%, 100% {
+  18% {
+    z-index: 30;
+    transform: translate3d(170px, 0, 0) scale(0.8) rotate(130deg);
+  }
+  24% {
+    z-index: 30;
+    transform: translate3d(147px, 85px, 0) scale(0.86) rotate(185deg);
+  }
+  30% {
+    z-index: 30;
+    transform: translate3d(85px, 147px, 0) scale(0.9) rotate(240deg);
+  }
+  35% {
+    z-index: 30;
+    transform: translate3d(0, 170px, 0) scale(0.94) rotate(290deg);
+  }
+  40% {
+    z-index: 30;
+    transform: translate3d(-120px, 120px, 0) scale(0.96) rotate(330deg);
+  }
+  45% {
+    z-index: 30;
+    transform: translate3d(-170px, 0, 0) scale(0.98) rotate(360deg);
+  }
+  50% {
+    z-index: 30;
+    transform: translate3d(-120px, -120px, 0) scale(1) rotate(360deg);
+  }
+  55% {
+    z-index: 10;
+    transform: translate3d(0, -110px, 0) scale(1.03) rotate(360deg);
+  }
+  61% {
+    z-index: 10;
+    transform: translate3d(0, 10px, 0) scale(1.04) rotate(366deg);
+  }
+  66% {
+    z-index: 10;
+    transform: translate3d(0, -8px, 0) scale(0.99) rotate(358deg);
+  }
+  70%, 100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    z-index: 10;
+    transform: translate3d(0, 0, 0) scale(1) rotate(360deg);
   }
 }
 
 @keyframes splash-whisk-salute {
-  0%, 38% {
+  0%, 66% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  52% {
+  76% {
     transform: translate3d(-12%, -4%, 0) rotate(-54deg);
   }
-  62% {
+  84% {
     transform: translate3d(-14%, -6%, 0) rotate(-48deg);
   }
-  72%, 100% {
+  91%, 100% {
     transform: translate3d(-13%, -5%, 0) rotate(-54deg);
   }
 }
 
 @keyframes splash-eye-wink {
-  0%, 54% {
+  0%, 74% {
     opacity: 0;
   }
-  59%, 79% {
+  78%, 92% {
     opacity: 1;
   }
-  85%, 100% {
+  96%, 100% {
     opacity: 0;
   }
 }
 
 @keyframes splash-sparkle-pop {
-  0%, 55% {
+  0%, 75% {
     opacity: 0;
     transform: scale(0.2) rotate(0deg);
   }
-  66% {
+  82% {
     opacity: 1;
     transform: scale(1.25) rotate(18deg);
   }
-  78% {
+  91% {
     opacity: 0.9;
     transform: scale(0.95) rotate(28deg);
   }
-  88%, 100% {
+  96%, 100% {
     opacity: 0;
     transform: scale(0.3) rotate(36deg);
   }
 }
 
 @keyframes splash-tagline-in {
-  0%, 36% {
+  0%, 58% {
     opacity: 0;
     transform: translate3d(0, 10px, 0);
   }
-  58%, 100% {
+  74%, 100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
@@ -164,29 +209,29 @@
 }
 
 .splash-cupcake-revolve {
-  animation: splash-cupcake-revolve-in 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splash-cupcake-revolve-in 3.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   transform-origin: 50% 42%;
   will-change: transform, opacity;
 }
 
 .splash-whisk-chef {
-  animation: splash-whisk-salute 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splash-whisk-salute 3.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform;
 }
 
 .splash-wink-overlay {
   opacity: 0;
-  animation: splash-eye-wink 3.2s ease-in-out forwards;
+  animation: splash-eye-wink 3.9s ease-in-out forwards;
 }
 
 .splash-sparkle-pop {
   opacity: 0;
-  animation: splash-sparkle-pop 3.2s ease-out forwards;
+  animation: splash-sparkle-pop 3.9s ease-out forwards;
 }
 
 .splash-tagline-fade {
   opacity: 0;
-  animation: splash-tagline-in 3.2s ease-out forwards;
+  animation: splash-tagline-in 3.9s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
