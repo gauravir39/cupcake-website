@@ -84,65 +84,65 @@
 }
 
 @keyframes splash-cupcake-revolve-in {
-  /* Sweeps around a big smooth circular orbit (radius ~170px), then lands behind the cloud */
+  /* Fast, lively solar-system orbit sweeping edge-to-edge across the viewport */
   0% {
     opacity: 0;
     z-index: 30;
-    transform: translate3d(0, -170px, 0) scale(0.58) rotate(0deg);
+    transform: translate3d(-44vw, 0vh, 0) scale(0.72) rotate(0deg);
   }
-  6% {
+  4% {
     opacity: 1;
     z-index: 30;
-    transform: translate3d(85px, -147px, 0) scale(0.64) rotate(30deg);
+    transform: translate3d(-42vw, -12vh, 0) scale(0.76) rotate(30deg);
   }
-  12% {
+  10% {
     z-index: 30;
-    transform: translate3d(147px, -85px, 0) scale(0.72) rotate(75deg);
+    transform: translate3d(-31vw, -28vh, 0) scale(0.82) rotate(90deg);
   }
-  18% {
+  17% {
     z-index: 30;
-    transform: translate3d(170px, 0, 0) scale(0.8) rotate(130deg);
+    transform: translate3d(0vw, -39vh, 0) scale(0.88) rotate(165deg);
   }
   24% {
     z-index: 30;
-    transform: translate3d(147px, 85px, 0) scale(0.86) rotate(185deg);
+    transform: translate3d(31vw, -28vh, 0) scale(0.92) rotate(240deg);
   }
   30% {
     z-index: 30;
-    transform: translate3d(85px, 147px, 0) scale(0.9) rotate(240deg);
+    transform: translate3d(44vw, 0vh, 0) scale(0.94) rotate(300deg);
   }
-  35% {
+  36% {
     z-index: 30;
-    transform: translate3d(0, 170px, 0) scale(0.94) rotate(290deg);
+    transform: translate3d(31vw, 28vh, 0) scale(0.96) rotate(360deg);
   }
-  40% {
+  42% {
     z-index: 30;
-    transform: translate3d(-120px, 120px, 0) scale(0.96) rotate(330deg);
+    transform: translate3d(0vw, 39vh, 0) scale(0.98) rotate(420deg);
   }
-  45% {
+  48% {
     z-index: 30;
-    transform: translate3d(-170px, 0, 0) scale(0.98) rotate(360deg);
+    transform: translate3d(-31vw, 28vh, 0) scale(1) rotate(480deg);
   }
-  50% {
+  53% {
     z-index: 30;
-    transform: translate3d(-120px, -120px, 0) scale(1) rotate(360deg);
+    transform: translate3d(-42vw, 0vh, 0) scale(1.02) rotate(540deg);
   }
-  55% {
+  58% {
     z-index: 10;
-    transform: translate3d(0, -110px, 0) scale(1.03) rotate(360deg);
+    transform: translate3d(-18vw, -22vh, 0) scale(1.04) rotate(630deg);
   }
-  61% {
+  63% {
     z-index: 10;
-    transform: translate3d(0, 10px, 0) scale(1.04) rotate(366deg);
+    transform: translate3d(0vw, 10px, 0) scale(1.04) rotate(726deg);
   }
-  66% {
+  67% {
     z-index: 10;
-    transform: translate3d(0, -8px, 0) scale(0.99) rotate(358deg);
+    transform: translate3d(0vw, -6px, 0) scale(0.99) rotate(718deg);
   }
   70%, 100% {
     opacity: 1;
     z-index: 10;
-    transform: translate3d(0, 0, 0) scale(1) rotate(360deg);
+    transform: translate3d(0, 0, 0) scale(1) rotate(720deg);
   }
 }
 
@@ -204,34 +204,34 @@
 }
 
 .splash-cloud-enter {
-  animation: splash-cloud-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splash-cloud-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 
 .splash-cupcake-revolve {
-  animation: splash-cupcake-revolve-in 3.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: splash-cupcake-revolve-in 2.8s linear forwards;
   transform-origin: 50% 42%;
   will-change: transform, opacity;
 }
 
 .splash-whisk-chef {
-  animation: splash-whisk-salute 3.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: splash-whisk-salute 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform;
 }
 
 .splash-wink-overlay {
   opacity: 0;
-  animation: splash-eye-wink 3.9s ease-in-out forwards;
+  animation: splash-eye-wink 2.8s ease-in-out forwards;
 }
 
 .splash-sparkle-pop {
   opacity: 0;
-  animation: splash-sparkle-pop 3.9s ease-out forwards;
+  animation: splash-sparkle-pop 2.8s ease-out forwards;
 }
 
 .splash-tagline-fade {
   opacity: 0;
-  animation: splash-tagline-in 3.9s ease-out forwards;
+  animation: splash-tagline-in 2.8s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
