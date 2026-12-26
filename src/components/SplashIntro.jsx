@@ -8,7 +8,7 @@ export default function SplashIntro({ onComplete }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-    const exitDelay = prefersReduced ? 650 : 2550
+    const exitDelay = prefersReduced ? 700 : 3400
     const removeDelay = exitDelay + 550
 
     const exitTimer = window.setTimeout(() => setExiting(true), exitDelay)
@@ -41,61 +41,83 @@ export default function SplashIntro({ onComplete }) {
       />
 
       <div className="relative flex w-full max-w-[460px] flex-col items-center">
-        {/* Animated Cupcake Mascot + Exact SVG Wink Overlay */}
-        <div className="relative w-full aspect-[748/534] splash-mascot-motion">
+        {/* Layered Mascot Stage (748x534 exact aspect ratio) */}
+        <div className="relative w-full aspect-[748/534]">
+          {/* Layer 1 (behind cloud rim): Revolving Cupcake + Exact Wink Overlay + Chef Whisk */}
+          <div className="absolute inset-0 z-10 splash-cupcake-revolve">
+            <img
+              src="/images/splash-cupcake.png"
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-contain select-none"
+              draggable={false}
+            />
+
+            {/* Pixel-aligned SVG wink overlay over the cupcake's right eye */}
+            <svg
+              viewBox="0 0 748 534"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <radialGradient id="frostingPatch" cx="50%" cy="55%" r="55%">
+                  <stop offset="0%" stopColor="#f8e8cf" />
+                  <stop offset="80%" stopColor="#f6e2c5" />
+                  <stop offset="100%" stopColor="#f6e2c5" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <g className="splash-wink-overlay">
+                <ellipse cx="443" cy="211" rx="22" ry="15" fill="url(#frostingPatch)" />
+                <path
+                  d="M 429 211 Q 443 217 456 209"
+                  fill="none"
+                  stroke="#432113"
+                  strokeWidth="5.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 455 209 L 461 205"
+                  fill="none"
+                  stroke="#432113"
+                  strokeWidth="3.6"
+                  strokeLinecap="round"
+                />
+              </g>
+
+              <g transform="translate(476 196)">
+                <path
+                  className="splash-sparkle-pop"
+                  d="M 0 -10 Q 1 -1 10 0 Q 1 1 0 10 Q -1 1 -10 0 Q -1 -1 0 -10 Z"
+                  fill="#D98B9D"
+                />
+              </g>
+            </svg>
+
+            {/* Whisk raises smoothly to rest near the cupcake's forehead like a chef */}
+            <img
+              src="/images/splash-whisk.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none absolute select-none splash-whisk-chef"
+              style={{
+                left: '67.9%',
+                top: '9%',
+                width: '11.76%',
+                height: '39.89%',
+                transformOrigin: '50% 82%',
+              }}
+            />
+          </div>
+
+          {/* Layer 2 (foreground): Anchored "The Little Whisk" cloud banner */}
           <img
-            src="/images/splash-logo.png"
-            alt="The Little Whisk mascot"
-            className="h-full w-full object-contain select-none"
+            src="/images/splash-cloud.png"
+            alt="The Little Whisk"
             draggable={false}
+            className="relative z-20 h-full w-full object-contain select-none splash-cloud-enter"
           />
-
-          {/* Pixel-aligned SVG wink overlay over the cupcake's right eye */}
-          <svg
-            viewBox="0 0 748 534"
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-          >
-            <defs>
-              <radialGradient id="frostingPatch" cx="50%" cy="55%" r="55%">
-                <stop offset="0%" stopColor="#f8e8cf" />
-                <stop offset="80%" stopColor="#f6e2c5" />
-                <stop offset="100%" stopColor="#f6e2c5" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-
-            {/* Wink group animates in smoothly for the playful eye wink */}
-            <g className="splash-wink-overlay">
-              {/* Soft frosting patch seamlessly hides the original open eye arc */}
-              <ellipse cx="443" cy="211" rx="22" ry="15" fill="url(#frostingPatch)" />
-
-              {/* Playful winking eye curve (> / flat happy wink) */}
-              <path
-                d="M 429 211 Q 443 217 456 209"
-                fill="none"
-                stroke="#432113"
-                strokeWidth="5.2"
-                strokeLinecap="round"
-              />
-              {/* Tiny cute eyelash flick */}
-              <path
-                d="M 455 209 L 461 205"
-                fill="none"
-                stroke="#432113"
-                strokeWidth="3.6"
-                strokeLinecap="round"
-              />
-            </g>
-
-            {/* Twinkling little sparkle pops next to the winking eye */}
-            <g transform="translate(476 196)">
-              <path
-                className="splash-sparkle-pop"
-                d="M 0 -10 Q 1 -1 10 0 Q 1 1 0 10 Q -1 1 -10 0 Q -1 -1 0 -10 Z"
-                fill="#D98B9D"
-              />
-            </g>
-          </svg>
         </div>
 
         <p className="splash-tagline-fade mt-2 font-serif text-lg font-medium tracking-wide text-cocoa sm:text-xl">

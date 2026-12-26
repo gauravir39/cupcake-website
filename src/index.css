@@ -72,95 +72,127 @@
   }
 }
 
-@keyframes splash-mascot-enter {
+@keyframes splash-cloud-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.84) rotate(-3deg);
-  }
-  28% {
-    opacity: 1;
-    transform: translate3d(0, -10px, 0) scale(1.03) rotate(2deg);
-  }
-  44% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(-1deg);
-  }
-  56% {
-    transform: translate3d(0, -4px, 0) scale(1.015) rotate(1.2deg);
-  }
-  70% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(0, 18px, 0) scale(0.95);
   }
   100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splash-cupcake-revolve-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -135px, 0) scale(0.55) rotate(-360deg);
+  }
+  32% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) scale(1.04) rotate(8deg);
+  }
+  42% {
+    transform: translate3d(0, -12px, 0) scale(0.98) rotate(-4deg);
+  }
+  50%, 100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 }
 
-@keyframes splash-eye-wink {
+@keyframes splash-whisk-salute {
   0%, 38% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  52% {
+    transform: translate3d(-12%, -4%, 0) rotate(-54deg);
+  }
+  62% {
+    transform: translate3d(-14%, -6%, 0) rotate(-48deg);
+  }
+  72%, 100% {
+    transform: translate3d(-13%, -5%, 0) rotate(-54deg);
+  }
+}
+
+@keyframes splash-eye-wink {
+  0%, 54% {
     opacity: 0;
   }
-  44%, 68% {
+  59%, 79% {
     opacity: 1;
   }
-  75%, 100% {
+  85%, 100% {
     opacity: 0;
   }
 }
 
 @keyframes splash-sparkle-pop {
-  0%, 40% {
+  0%, 55% {
     opacity: 0;
     transform: scale(0.2) rotate(0deg);
   }
-  52% {
+  66% {
     opacity: 1;
     transform: scale(1.25) rotate(18deg);
   }
-  68% {
+  78% {
     opacity: 0.9;
     transform: scale(0.95) rotate(28deg);
   }
-  78%, 100% {
+  88%, 100% {
     opacity: 0;
     transform: scale(0.3) rotate(36deg);
   }
 }
 
 @keyframes splash-tagline-in {
-  0%, 24% {
+  0%, 36% {
     opacity: 0;
     transform: translate3d(0, 10px, 0);
   }
-  48%, 100% {
+  58%, 100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
-.splash-mascot-motion {
-  animation: splash-mascot-enter 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transform-origin: center 62%;
+.splash-cloud-enter {
+  animation: splash-cloud-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
+}
+
+.splash-cupcake-revolve {
+  animation: splash-cupcake-revolve-in 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: 50% 42%;
+  will-change: transform, opacity;
+}
+
+.splash-whisk-chef {
+  animation: splash-whisk-salute 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
 }
 
 .splash-wink-overlay {
   opacity: 0;
-  animation: splash-eye-wink 2.4s ease-in-out forwards;
+  animation: splash-eye-wink 3.2s ease-in-out forwards;
 }
 
 .splash-sparkle-pop {
   opacity: 0;
-  animation: splash-sparkle-pop 2.4s ease-out forwards;
+  animation: splash-sparkle-pop 3.2s ease-out forwards;
 }
 
 .splash-tagline-fade {
   opacity: 0;
-  animation: splash-tagline-in 2.4s ease-out forwards;
+  animation: splash-tagline-in 3.2s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-mascot-motion,
+  .splash-cloud-enter,
+  .splash-cupcake-revolve,
+  .splash-whisk-chef,
   .splash-wink-overlay,
   .splash-sparkle-pop,
   .splash-tagline-fade {
@@ -172,5 +204,9 @@
   .splash-wink-overlay,
   .splash-sparkle-pop {
     opacity: 0;
+  }
+
+  .splash-whisk-chef {
+    transform: translate3d(-13%, -5%, 0) rotate(-54deg);
   }
 }
