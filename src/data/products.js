@@ -328,14 +328,14 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Dense double-cocoa brownie finished with a silky pour of warm dark chocolate ganache.',
     image: '/images/brownie-cafe.jpg',
-    imageAlt: 'Rich chocolate brownie served on a cafe plate',
+    imageAlt: 'Warm Belgian dark chocolate brownie drizzled with glossy ganache and topped with vanilla bean scoops',
     optionHint: 'Single square',
     egglessSupported: true,
     egglessOnly: false,
     egglessSurcharge: 0,
     supportsCakeMessage: false,
     featuredHome: false,
-    variants: [{ id: 'single', label: 'Single Square', price: 175, stock: 0 }],
+    variants: [{ id: 'single', label: 'Single Square', price: 175, stock: 10 }],
   },
 
   // LITTLE DELIGHTS — CHEESECAKES
