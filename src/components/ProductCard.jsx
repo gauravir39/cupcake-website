@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { EgglessBadge, OutOfStockBadge } from './Badge'
+import { EggBadge, EgglessBadge, OutOfStockBadge } from './Badge'
 import { formatPrice, getStartingPrice, hasAnyStock } from '../data/products'
 
 export default function ProductCard({ product }) {
@@ -32,7 +32,9 @@ export default function ProductCard({ product }) {
             <EgglessBadge label="100% Eggless" />
           ) : product.egglessSupported ? (
             <EgglessBadge label="Eggless Option" />
-          ) : null}
+          ) : (
+            <EggBadge />
+          )}
         </div>
       </div>
 

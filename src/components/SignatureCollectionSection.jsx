@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ShoppingBag } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { formatPrice, SAMPLE_PRODUCTS } from '../data/products'
-import { EgglessBadge, OutOfStockBadge } from './Badge'
+import { EggBadge, EgglessBadge, OutOfStockBadge } from './Badge'
 import { CakeWeightPills } from './ProductOptionPills'
 
 const SIGNATURE_IDS = [
@@ -79,7 +79,9 @@ export function SignatureSpotlightCard({ product }) {
             <EgglessBadge label="100% Eggless" />
           ) : product.egglessSupported ? (
             <EgglessBadge label="Eggless Option" />
-          ) : null}
+          ) : (
+            <EggBadge />
+          )}
         </div>
       </Link>
 
@@ -194,7 +196,9 @@ export function SignatureProductCard({ product }) {
             <EgglessBadge label="100% Eggless" />
           ) : product.egglessSupported ? (
             <EgglessBadge label="Eggless Option" />
-          ) : null}
+          ) : (
+            <EggBadge />
+          )}
         </div>
       </Link>
 

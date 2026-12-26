@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ShoppingBag } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { formatPrice, SAMPLE_PRODUCTS } from '../data/products'
-import { EgglessBadge, OutOfStockBadge } from './Badge'
+import { EggBadge, EgglessBadge, OutOfStockBadge } from './Badge'
 import { CakeWeightPills } from './ProductOptionPills'
 
 // Temporary sample bestseller selections for prototype review.
@@ -77,9 +77,7 @@ export function BestsellerCard({ product, displayImage, displayAlt }) {
           ) : product.egglessSupported ? (
             <EgglessBadge label="Eggless Option" />
           ) : (
-            <span className="inline-flex items-center rounded-full bg-cream px-2.5 py-1 text-xs font-medium text-cocoa">
-              {product.category}
-            </span>
+            <EggBadge />
           )}
         </div>
       </Link>

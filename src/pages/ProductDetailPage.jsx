@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Check, ShoppingBag } from 'lucide-react'
-import { EgglessBadge, OutOfStockBadge } from '../components/Badge'
+import { EggBadge, EgglessBadge, OutOfStockBadge } from '../components/Badge'
 import ProductCard from '../components/ProductCard'
 import {
   QuantityStepper,
@@ -163,7 +163,11 @@ export default function ProductDetailPage() {
               <span className="rounded-full bg-blush px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-cocoa">
                 {product.collectionName} &middot; {product.category}
               </span>
-              {product.egglessOnly && <EgglessBadge label="100% Eggless" />}
+              {product.egglessOnly ? (
+                <EgglessBadge label="100% Eggless" />
+              ) : !product.egglessSupported ? (
+                <EggBadge />
+              ) : null}
             </div>
 
             <h1 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-cocoa sm:text-4xl">

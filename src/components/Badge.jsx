@@ -12,6 +12,20 @@ export function EgglessBadge({ label = 'Eggless', className = '' }) {
   )
 }
 
+export function EggBadge({ label = 'Contains Egg', className = '' }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full bg-amber-bg px-2.5 py-1 text-xs font-medium text-amber-warn ${className}`}
+    >
+      <span
+        className="h-2 w-2 rounded-full bg-amber-warn"
+        aria-hidden="true"
+      />
+      <span>{label}</span>
+    </span>
+  )
+}
+
 export function OutOfStockBadge({ className = '' }) {
   return (
     <span

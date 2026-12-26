@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom'
 import { Check, ShoppingBag } from 'lucide-react'
-import { EgglessBadge, OutOfStockBadge } from '../components/Badge'
+import { EggBadge, EgglessBadge, OutOfStockBadge } from '../components/Badge'
 import { CakeWeightPills } from '../components/ProductOptionPills'
 import ShopFiltersBar from '../components/ShopFiltersBar'
 import { useCart } from '../context/CartContext'
@@ -68,7 +68,9 @@ export function ShopProductCard({ product }) {
             <EgglessBadge label="100% Eggless" />
           ) : product.egglessSupported ? (
             <EgglessBadge label="Eggless Option" />
-          ) : null}
+          ) : (
+            <EggBadge />
+          )}
         </div>
       </Link>
 
