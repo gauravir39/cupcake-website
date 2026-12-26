@@ -1,18 +1,5 @@
 import { useEffect, useState } from 'react'
 
-const CONFETTI_SPRINKLES = [
-  { x: '-145px', y: '-125px', r: '-32deg', color: '#EDBECA', w: 14, h: 6 },
-  { x: '155px', y: '-118px', r: '42deg', color: '#FFD6DC', w: 13, h: 5 },
-  { x: '-185px', y: '-35px', r: '18deg', color: '#6B4A3A', w: 12, h: 5 },
-  { x: '188px', y: '-25px', r: '-24deg', color: '#D98B9D', w: 14, h: 6 },
-  { x: '-110px', y: '-165px', r: '65deg', color: '#6B4A3A', w: 11, h: 5 },
-  { x: '112px', y: '-168px', r: '-55deg', color: '#EDBECA', w: 13, h: 5 },
-  { x: '-55px', y: '-185px', r: '28deg', color: '#FFD6DC', w: 12, h: 5 },
-  { x: '62px', y: '-182px', r: '-18deg', color: '#C98A63', w: 11, h: 5 },
-  { x: '-165px', y: '35px', r: '-48deg', color: '#D98B9D', w: 12, h: 5 },
-  { x: '168px', y: '40px', r: '52deg', color: '#6B4A3A', w: 11, h: 5 },
-]
-
 export default function SplashIntro({ onComplete }) {
   const [exiting, setExiting] = useState(false)
 
@@ -21,7 +8,7 @@ export default function SplashIntro({ onComplete }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-    const exitDelay = prefersReduced ? 700 : 3200
+    const exitDelay = prefersReduced ? 650 : 2750
     const removeDelay = exitDelay + 550
 
     const exitTimer = window.setTimeout(() => setExiting(true), exitDelay)
@@ -44,62 +31,30 @@ export default function SplashIntro({ onComplete }) {
       aria-live="polite"
       aria-label="Welcome to The Little Whisk"
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-cream px-6 transition-all duration-500 ease-out ${
-        exiting ? 'opacity-0 scale-[1.03] pointer-events-none' : 'opacity-100 scale-100'
+        exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Soft warm blush ambient glow */}
+      {/* Subtle boutique blush curtain glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(255,214,220,0.65)_0%,rgba(237,190,202,0.18)_34%,rgba(255,241,228,0)_68%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,214,220,0.6)_0%,rgba(255,241,228,0)_60%)] splash-halo-breathe"
       />
 
-      {/* Delicate dashed solar-system orbit ring matching the cupcake's path */}
-      <svg
-        viewBox="0 0 1000 620"
-        preserveAspectRatio="none"
+      {/* Minimal split-curtain reveal accents */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full splash-orbit-ring"
-      >
-        <ellipse
-          cx="500"
-          cy="310"
-          rx="435"
-          ry="242"
-          fill="none"
-          stroke="#D98B9D"
-          strokeOpacity="0.45"
-          strokeWidth="2.2"
-          strokeDasharray="10 14"
-        />
-      </svg>
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-blush/35 splash-curtain-left"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-blush/35 splash-curtain-right"
+      />
 
-      {/* Main Mascot Stage */}
-      <div className="relative flex w-full max-w-[460px] flex-col items-center">
-        {/* Joyful sprinkle confetti burst triggered right as the cupcake lands */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[38%] z-0 h-0 w-0"
-        >
-          {CONFETTI_SPRINKLES.map((s, idx) => (
-            <span
-              key={idx}
-              className="splash-sprinkle block rounded-full"
-              style={{
-                '--tx': s.x,
-                '--ty': s.y,
-                '--rot': s.r,
-                width: `${s.w}px`,
-                height: `${s.h}px`,
-                backgroundColor: s.color,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Layered Mascot Stage (748x534 exact aspect ratio) */}
+      {/* Centered Mascot Stage */}
+      <div className="relative z-10 flex w-full max-w-[450px] flex-col items-center">
         <div className="relative w-full aspect-[748/534]">
-          {/* Layer 1: Orbiting Cupcake + Pixel-Aligned Wink + Chef Whisk */}
-          <div className="absolute inset-0 z-10 splash-cupcake-revolve">
+          {/* Cupcake peeks up joyfully from behind the cloud rim */}
+          <div className="absolute inset-0 z-10 splash-cupcake-peek">
             <img
               src="/images/splash-cupcake.png"
               alt=""
@@ -108,7 +63,7 @@ export default function SplashIntro({ onComplete }) {
               draggable={false}
             />
 
-            {/* Pixel-aligned SVG wink overlay over the cupcake's right eye */}
+            {/* Pixel-aligned wink overlay */}
             <svg
               viewBox="0 0 748 534"
               aria-hidden="true"
@@ -140,7 +95,6 @@ export default function SplashIntro({ onComplete }) {
                 />
               </g>
 
-              {/* Sparkle pop right beside the winking eye */}
               <g transform="translate(476 196)">
                 <path
                   className="splash-sparkle-pop"
@@ -148,18 +102,9 @@ export default function SplashIntro({ onComplete }) {
                   fill="#D98B9D"
                 />
               </g>
-
-              {/* Secondary tiny twinkle near the cherry */}
-              <g transform="translate(342 74)">
-                <path
-                  className="splash-sparkle-pop-delay"
-                  d="M 0 -8 Q 1 -1 8 0 Q 1 1 0 8 Q -1 1 -8 0 Q -1 -1 0 -8 Z"
-                  fill="#EDBECA"
-                />
-              </g>
             </svg>
 
-            {/* Whisk raises smoothly to rest near the cupcake's forehead like a chef */}
+            {/* Whisk raises cleanly near the cupcake's forehead like a chef */}
             <img
               src="/images/splash-whisk.png"
               alt=""
@@ -176,7 +121,7 @@ export default function SplashIntro({ onComplete }) {
             />
           </div>
 
-          {/* Layer 2 (foreground): Cloud banner with cushioned landing squish */}
+          {/* Anchored cloud banner */}
           <img
             src="/images/splash-cloud.png"
             alt="The Little Whisk"
@@ -185,22 +130,15 @@ export default function SplashIntro({ onComplete }) {
           />
         </div>
 
-        {/* Tagline & thin blush progress accent */}
-        <p className="splash-tagline-fade mt-2 font-serif text-lg font-medium tracking-wide text-cocoa sm:text-xl">
+        <p className="splash-tagline-fade mt-3 font-serif text-lg italic tracking-wide text-cocoa sm:text-xl">
           A little whisk of happiness.
         </p>
-        <div
-          aria-hidden="true"
-          className="mt-4 h-[3px] w-36 overflow-hidden rounded-full bg-blush/70"
-        >
-          <div className="splash-progress-fill h-full rounded-full bg-cocoa" />
-        </div>
       </div>
 
       <button
         type="button"
         onClick={handleSkip}
-        className="absolute bottom-7 right-7 inline-flex min-h-[38px] items-center rounded-full border border-cocoa/20 bg-white/80 px-4 text-xs font-semibold text-cocoa/80 backdrop-blur-sm transition-colors hover:border-rose hover:bg-blush/50 hover:text-cocoa cursor-pointer"
+        className="absolute bottom-7 right-7 z-30 inline-flex min-h-[38px] items-center rounded-full border border-cocoa/20 bg-white/85 px-4 text-xs font-semibold text-cocoa/80 backdrop-blur-sm transition-colors hover:border-rose hover:bg-blush/50 hover:text-cocoa cursor-pointer"
       >
         Skip
       </button>
