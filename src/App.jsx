@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import SplashIntro from './components/SplashIntro'
 import { CartProvider } from './context/CartContext'
 import CartPage from './pages/CartPage'
 import CatalogPage from './pages/CatalogPage'
@@ -22,8 +23,11 @@ function ScrollToTop() {
 }
 
 function AppShell() {
+  const [showSplash, setShowSplash] = useState(true)
+
   return (
     <div className="flex min-h-screen flex-col bg-cream text-cocoa">
+      {showSplash && <SplashIntro onComplete={() => setShowSplash(false)} />}
       <ScrollToTop />
       <AnnouncementBar />
       <Navbar />
