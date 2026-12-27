@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import AdminLayout from './components/admin/AdminLayout'
+import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import SplashIntro from './components/SplashIntro'
+import { AdminAuthProvider } from './context/AdminAuthContext'
 import { CartProvider } from './context/CartContext'
+import AdminLoginPage from './pages/admin/AdminLoginPage'
+import AdminOverviewPage from './pages/admin/AdminOverviewPage'
+import AdminSectionPlaceholder from './pages/admin/AdminSectionPlaceholder'
 import CartPage from './pages/CartPage'
 import CatalogPage from './pages/CatalogPage'
 import CheckoutPage from './pages/CheckoutPage'
@@ -23,13 +29,12 @@ function ScrollToTop() {
   return null
 }
 
-function AppShell() {
+function StorefrontShell() {
   const [showSplash, setShowSplash] = useState(true)
 
   return (
     <div className="flex min-h-screen flex-col bg-cream text-cocoa">
       {showSplash && <SplashIntro onComplete={() => setShowSplash(false)} />}
-      <ScrollToTop />
       <AnnouncementBar />
       <Navbar />
       <CartDrawer />
@@ -56,9 +61,64 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <CartProvider>
-        <AppShell />
-      </CartProvider>
+      <AdminAuthProvider>
+        <CartProvider>
+          <ScrollToTop />
+          <Routes>
+            {/* Standalone Admin Routes */}
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedAdminRoute>
+                  <AdminLayout />
+                </ProtectedAdminRoute>
+              }
+            >
+              <Route index element={<AdminOverviewPage />} />
+              <Route
+                path="products"
+                element={
+                  <AdminSectionPlaceholder
+                    title="Manage Products"
+                    description="Create, edit, and organise ready-made cakes, cupcakes, donuts, croissants, brownies, and cheesecakes."
+                  />
+                }
+              />
+              <Route
+                path="categories"
+                element={
+                  <AdminSectionPlaceholder
+                    title="Manage Categories"
+                    description="Manage bakery categories across the Signature Collection and Little Delights."
+                  />
+                }
+              />
+              <Route
+                path="inventory"
+                element={
+                  <AdminSectionPlaceholder
+                    title="Manage Inventory"
+                    description="View and update stock availability for cake weights, boxes, and daily bakery items."
+                  />
+                }
+              />
+              <Route
+                path="orders"
+                element={
+                  <AdminSectionPlaceholder
+                    title="Manage Orders"
+                    description="Inspect incoming guest orders, delivery slots, cake messages, and demo payment statuses."
+                  />
+                }
+              />
+            </Route>
+
+            {/* Customer Storefront */}
+            <Route path="/*" element={<StorefrontShell />} />
+          </Routes>
+        </CartProvider>
+      </AdminAuthProvider>
     </BrowserRouter>
   )
 }
