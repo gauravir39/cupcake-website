@@ -135,6 +135,7 @@ export async function processDemoPayment({
     orderNumber: generateOrderId(now),
     idempotencyKey: idempotencyKey || createIdempotencyKey(),
     createdAt: now.toLocaleString(),
+    createdAtISO: now.toISOString(),
     paymentMode: PAYMENT_MODE,
     paymentStatus: 'DEMO_PAID',
     orderStatus: 'CONFIRMED',
