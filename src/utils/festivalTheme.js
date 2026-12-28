@@ -11,8 +11,8 @@ export const FESTIVAL_EFFECTS = {
   },
   valentine: {
     id: 'valentine',
-    label: "Valentine's Floating Hearts",
-    description: 'Delicate blush and dusty-rose hearts softly floating across the screen.',
+    label: 'White & Red Hearts',
+    description: 'Delicate berry-red and soft white hearts gently drifting across the screen.',
   },
   spring: {
     id: 'spring',
@@ -22,7 +22,7 @@ export const FESTIVAL_EFFECTS = {
   diwali: {
     id: 'diwali',
     label: 'Diwali Golden Shimmer',
-    description: 'Warm amber-gold twinkling lights floating gently upward and downward.',
+    description: 'Warm amber-gold twinkling lights floating gently in place.',
   },
 }
 
