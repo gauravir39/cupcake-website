@@ -389,7 +389,7 @@ export const SAMPLE_PRODUCTS = [
     description:
       'Golden flaky sugar-dusted puff pastry horns generously piped with velvety vanilla whipped cream.',
     image: '/images/cream-rolls.jpg',
-    imageAlt: 'Golden flaky sugar-crusted puff pastry cream rolls filled with whipped vanilla cream',
+    imageAlt: 'Golden flaky puff pastry cream rolls filled with piped chocolate cream and topped with cherries',
     optionHint: 'Single piece · Boxes of 4 or 6',
     egglessSupported: true,
     egglessOnly: true,
