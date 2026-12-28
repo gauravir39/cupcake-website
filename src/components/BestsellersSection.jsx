@@ -108,28 +108,30 @@ export function BestsellerCard({ product, displayImage, displayAlt }) {
           </div>
         )}
 
-        <p className="mt-2 text-lg font-bold text-cocoa tabular-nums">
-          {formatPrice(activeVariant.price)}
-        </p>
+        <div className="mt-auto flex w-full flex-col items-center pt-3">
+          <p className="text-lg font-bold text-cocoa tabular-nums">
+            {formatPrice(activeVariant.price)}
+          </p>
 
-        <button
-          type="button"
-          disabled={!inStock}
-          onClick={handleAdd}
-          className="mt-4 inline-flex min-h-[42px] w-full max-w-[200px] items-center justify-center gap-1.5 rounded-full bg-cocoa px-5 text-xs font-semibold text-cream transition-colors hover:bg-cocoa-deep disabled:bg-cocoa/35 disabled:cursor-not-allowed cursor-pointer"
-        >
-          {added ? (
-            <>
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Added</span>
-            </>
-          ) : (
-            <>
-              <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Add to Cart</span>
-            </>
-          )}
-        </button>
+          <button
+            type="button"
+            disabled={!inStock}
+            onClick={handleAdd}
+            className="mt-4 inline-flex min-h-[42px] w-full max-w-[200px] items-center justify-center gap-1.5 rounded-full bg-cocoa px-5 text-xs font-semibold text-cream transition-colors hover:bg-cocoa-deep disabled:bg-cocoa/35 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {added ? (
+              <>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Added</span>
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Add to Cart</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </article>
   )
