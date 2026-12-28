@@ -10,7 +10,8 @@ import {
   ShoppingBag,
   TrendingUp,
 } from 'lucide-react'
-import { formatPrice, SAMPLE_PRODUCTS } from '../../data/products'
+import { useProducts } from '../../context/ProductContext'
+import { formatPrice } from '../../data/products'
 import { loadSavedOrders } from '../../services/demoPaymentService'
 import {
   buildDecemberRevenueSeries,
@@ -160,11 +161,12 @@ function RevenueChart({ orders, range }) {
 
 export default function AdminOverviewPage() {
   const [range, setRange] = useState('Since Dec 01')
+  const { products } = useProducts()
   const savedOrders = useMemo(() => loadSavedOrders(), [])
 
   const stats = useMemo(
-    () => computeAdminDashboardStats(SAMPLE_PRODUCTS, savedOrders),
-    [savedOrders]
+    () => computeAdminDashboardStats(products, savedOrders),
+    [products, savedOrders]
   )
 
   const recentOrders = useMemo(

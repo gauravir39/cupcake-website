@@ -2,14 +2,15 @@ import { useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
+import { useProducts } from '../context/ProductContext'
 import {
   ALL_CATEGORIES,
   COLLECTIONS,
-  SAMPLE_PRODUCTS,
 } from '../data/products'
 
 export default function CatalogPage() {
   const { collectionSlug } = useParams()
+  const { products: allProducts } = useProducts()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const searchQuery = searchParams.get('q') || ''
@@ -39,7 +40,7 @@ export default function CatalogPage() {
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
-    return SAMPLE_PRODUCTS.filter((p) => {
+    return allProducts.filter((p) => {
       if (
         activeCollectionSlug !== 'all' &&
         p.collectionSlug !== activeCollectionSlug

@@ -8,15 +8,17 @@ import {
   VariantPillGroup,
 } from '../components/ProductOptionPills'
 import { useCart } from '../context/CartContext'
-import { formatPrice, SAMPLE_PRODUCTS, toCategorySlug } from '../data/products'
+import { useProducts } from '../context/ProductContext'
+import { formatPrice, toCategorySlug } from '../data/products'
 
 const MAX_CAKE_MESSAGE_LEN = 40
 
 export default function ProductDetailPage() {
   const { productId } = useParams()
   const { addItem } = useCart()
+  const { products: allProducts } = useProducts()
 
-  const product = SAMPLE_PRODUCTS.find((p) => p.id === productId)
+  const product = allProducts.find((p) => p.id === productId)
 
   const defaultVariant = useMemo(() => {
     if (!product) return null
@@ -105,7 +107,7 @@ export default function ProductDetailPage() {
     setTimeout(() => setJustAdded(false), 1800)
   }
 
-  const relatedProducts = SAMPLE_PRODUCTS.filter(
+  const relatedProducts = allProducts.filter(
     (p) => p.id !== product.id && p.collectionSlug === product.collectionSlug
   ).slice(0, 3)
 

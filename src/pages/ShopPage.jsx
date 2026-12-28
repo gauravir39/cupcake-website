@@ -5,12 +5,12 @@ import { EggBadge, EgglessBadge, OutOfStockBadge } from '../components/Badge'
 import { CakeWeightPills } from '../components/ProductOptionPills'
 import ShopFiltersBar from '../components/ShopFiltersBar'
 import { useCart } from '../context/CartContext'
+import { useProducts } from '../context/ProductContext'
 import {
   ALL_CATEGORIES,
   formatPrice,
   getStartingPrice,
   hasAnyStock,
-  SAMPLE_PRODUCTS,
   toCategorySlug,
 } from '../data/products'
 import { filterAndSortProducts } from '../utils/catalogFilters'
@@ -148,6 +148,7 @@ export function ShopProductCard({ product }) {
 
 export default function ShopPage() {
   const { categorySlug } = useParams()
+  const { products: allProducts } = useProducts()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const activeCategory = categorySlug
@@ -215,7 +216,7 @@ export default function ShopPage() {
 
   const matchingProducts = useMemo(() => {
     if (isInvalidCategory) return []
-    return filterAndSortProducts(SAMPLE_PRODUCTS, {
+    return filterAndSortProducts(allProducts, {
       query,
       categories: effectiveCategories,
       priceRange,
@@ -225,6 +226,7 @@ export default function ShopPage() {
       sort,
     })
   }, [
+    allProducts,
     isInvalidCategory,
     query,
     effectiveCategories,
@@ -238,19 +240,19 @@ export default function ShopPage() {
   const groupedCategories = useMemo(
     () =>
       ALL_CATEGORIES.map((category) => {
-        const products = SAMPLE_PRODUCTS.filter((p) => p.category === category)
+        const products = allProducts.filter((p) => p.category === category)
         return {
           category,
           collectionName: products[0]?.collectionName || '',
           products,
         }
       }).filter((group) => group.products.length > 0),
-    []
+    [allProducts]
   )
 
   const activeCollectionName =
     (activeCategory &&
-      SAMPLE_PRODUCTS.find((p) => p.category === activeCategory)
+      allProducts.find((p) => p.category === activeCategory)
         ?.collectionName) ||
     ''
 

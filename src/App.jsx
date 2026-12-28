@@ -5,13 +5,14 @@ import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
 import Footer from './components/Footer'
-import MinimalAmbience from './components/MinimalAmbience'
 import Navbar from './components/Navbar'
 import SplashIntro from './components/SplashIntro'
 import { AdminAuthProvider } from './context/AdminAuthContext'
 import { CartProvider } from './context/CartContext'
+import { ProductProvider } from './context/ProductContext'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage'
+import AdminProductsPage from './pages/admin/AdminProductsPage'
 import AdminSectionPlaceholder from './pages/admin/AdminSectionPlaceholder'
 import CartPage from './pages/CartPage'
 import CatalogPage from './pages/CatalogPage'
@@ -36,7 +37,6 @@ function StorefrontShell() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-cocoa">
       {showSplash && <SplashIntro onComplete={() => setShowSplash(false)} />}
-      <MinimalAmbience />
       <AnnouncementBar />
       <Navbar />
       <CartDrawer />
@@ -64,7 +64,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <AdminAuthProvider>
-        <CartProvider>
+        <ProductProvider>
+          <CartProvider>
           <ScrollToTop />
           <Routes>
             {/* Standalone Admin Routes */}
@@ -80,12 +81,7 @@ export default function App() {
               <Route index element={<AdminOverviewPage />} />
               <Route
                 path="products"
-                element={
-                  <AdminSectionPlaceholder
-                    title="Manage Products"
-                    description="Create, edit, and organise ready-made cakes, cupcakes, donuts, croissants, brownies, and cheesecakes."
-                  />
-                }
+                element={<AdminProductsPage />}
               />
               <Route
                 path="categories"
@@ -120,6 +116,7 @@ export default function App() {
             <Route path="/*" element={<StorefrontShell />} />
           </Routes>
         </CartProvider>
+        </ProductProvider>
       </AdminAuthProvider>
     </BrowserRouter>
   )
