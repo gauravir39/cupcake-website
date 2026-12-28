@@ -5,6 +5,7 @@ import CustomerReviewsSection from '../components/CustomerReviewsSection'
 import HeroSection from '../components/HeroSection'
 import LittleDelightsSection from '../components/LittleDelightsSection'
 import NewsletterSection from '../components/NewsletterSection'
+import PremiumGallerySection from '../components/PremiumGallerySection'
 import ShopByCategorySection from '../components/ShopByCategorySection'
 import SignatureCollectionSection from '../components/SignatureCollectionSection'
 import WhyChooseUsSection from '../components/WhyChooseUsSection'
@@ -27,6 +28,9 @@ export default function HomePage() {
 
       {/* Section 3: Bestsellers */}
       <BestsellersSection />
+
+      {/* Section 3.5: Premium Photo Showcase Carousel */}
+      <PremiumGallerySection />
 
       {/* Section 4: Why Choose Us */}
       <WhyChooseUsSection />
