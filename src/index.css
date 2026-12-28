@@ -260,3 +260,77 @@
     transform: translate3d(-13%, -5%, 0) rotate(-54deg);
   }
 }
+
+/* Automatic Festival Ambient Animations */
+@keyframes festival-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.82;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes festival-confetti {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 20px), 52vh, 0) rotate(240deg);
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0) rotate(480deg);
+    opacity: 0;
+  }
+}
+
+@keyframes festival-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+.festival-particle {
+  position: absolute;
+  top: -24px;
+  will-change: transform, opacity;
+}
+
+.festival-fall {
+  animation: festival-fall linear infinite;
+}
+
+.festival-confetti {
+  animation: festival-confetti linear infinite;
+}
+
+.festival-twinkle {
+  top: auto;
+  animation: festival-twinkle ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-overlay {
+    display: none;
+  }
+}
