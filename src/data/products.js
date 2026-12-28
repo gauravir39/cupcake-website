@@ -377,6 +377,31 @@ export const SAMPLE_PRODUCTS = [
     featuredHome: false,
     variants: [{ id: 'slice', label: 'Classic Slice', price: 270, stock: 7 }],
   },
+
+  // LITTLE DELIGHTS — CREAM ROLLS
+  {
+    id: 'classic-vanilla-cream-rolls',
+    name: 'Classic Vanilla Cream Rolls',
+    collectionSlug: 'little-delights',
+    collectionName: 'Little Delights',
+    category: 'Cream Rolls',
+    flavours: ['Vanilla', 'Butter'],
+    description:
+      'Golden flaky sugar-dusted puff pastry horns generously piped with velvety vanilla whipped cream.',
+    image: '/images/cream-rolls.jpg',
+    imageAlt: 'Golden flaky sugar-crusted puff pastry cream rolls filled with whipped vanilla cream',
+    optionHint: 'Single piece · Boxes of 4 or 6',
+    egglessSupported: true,
+    egglessOnly: true,
+    egglessSurcharge: 0,
+    supportsCakeMessage: false,
+    featuredHome: true,
+    variants: [
+      { id: 'single', label: 'Single Piece', boxSize: 1, price: 110, stock: 16 },
+      { id: 'box-4', label: 'Box of 4', boxSize: 4, price: 390, stock: 10 },
+      { id: 'box-6', label: 'Box of 6', boxSize: 6, price: 560, stock: 8 },
+    ],
+  },
 ]
 
 export function formatPrice(amount) {

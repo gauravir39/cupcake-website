@@ -17,6 +17,7 @@ const FEATURED_IDS = [
   'french-butter-croissant',
   'dark-chocolate-walnut-brownie',
   'strawberry-compote-cheesecake',
+  'classic-vanilla-cream-rolls',
 ]
 
 export function LittleDelightCard({ product }) {
