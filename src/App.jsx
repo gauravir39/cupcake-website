@@ -4,8 +4,8 @@ import AdminLayout from './components/admin/AdminLayout'
 import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
 import AnnouncementBar from './components/AnnouncementBar'
 import CartDrawer from './components/CartDrawer'
-import FestivalEffect from './components/FestivalEffect'
 import Footer from './components/Footer'
+import MinimalAmbience from './components/MinimalAmbience'
 import Navbar from './components/Navbar'
 import SplashIntro from './components/SplashIntro'
 import { AdminAuthProvider } from './context/AdminAuthContext'
@@ -36,7 +36,7 @@ function StorefrontShell() {
   return (
     <div className="flex min-h-screen flex-col bg-cream text-cocoa">
       {showSplash && <SplashIntro onComplete={() => setShowSplash(false)} />}
-      <FestivalEffect />
+      <MinimalAmbience />
       <AnnouncementBar />
       <Navbar />
       <CartDrawer />
