@@ -11,6 +11,7 @@ import { AdminAuthProvider } from './context/AdminAuthContext'
 import { CartProvider } from './context/CartContext'
 import { ProductProvider } from './context/ProductContext'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
+import AdminOrdersPage from './pages/admin/AdminOrdersPage'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage'
 import AdminProductsPage from './pages/admin/AdminProductsPage'
 import AdminSectionPlaceholder from './pages/admin/AdminSectionPlaceholder'
@@ -103,12 +104,7 @@ export default function App() {
               />
               <Route
                 path="orders"
-                element={
-                  <AdminSectionPlaceholder
-                    title="Manage Orders"
-                    description="Inspect incoming guest orders, delivery slots, cake messages, and demo payment statuses."
-                  />
-                }
+                element={<AdminOrdersPage />}
               />
             </Route>
 
